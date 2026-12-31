@@ -53,7 +53,20 @@ module.exports = defineConfig({
     {
       name: 'api-demoblaze',
       testDir: './API-Testing',
+      testMatch: '**/demoblaze-api.spec.js',
+    },
+    {
+      name: 'api-saucedemo',
+      testDir: './API-Testing',
+      testMatch: '**/saucedemo-network.spec.js',
+    },
+    {
+      name: 'perf-mobile',
+      testDir: './Performance-Testing',
       testMatch: '**/*.spec.js',
+      use: {
+        ...devices['Pixel 7'],
+      },
     },
   ],
 });

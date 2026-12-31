@@ -1,26 +1,59 @@
 const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
-  testMatch: [
-    'DemoBlaze/Automation/**/*.spec.js',
-    'SauceDemo/Automation/**/*.spec.js',
-  ],
+  timeout: 30000,
+  expect: {
+    timeout: 10000,
+  },
   fullyParallel: true,
-  retries: 0,
-  workers: 1,
-  reporter: 'html',
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  workers: process.env.CI ? 2 : undefined,
+  reporter: [['list'], ['html', { open: 'never' }]],
+
   use: {
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
   },
+
   projects: [
     {
-      name: 'Mobile Chrome (Pixel 7)',
-      use: { ...devices['Pixel 7'] },
+      name: 'pixel-7-demoblaze',
+      testDir: './DemoBlaze/Automation',
+      testMatch: '**/*.spec.js',
+      use: {
+        ...devices['Pixel 7'],
+      },
     },
     {
-      name: 'Mobile Safari (iPhone 14)',
-      use: { ...devices['iPhone 14'], browserName: 'chromium' },
+      name: 'iphone-14-demoblaze',
+      testDir: './DemoBlaze/Automation',
+      testMatch: '**/*.spec.js',
+      use: {
+        ...devices['iPhone 14'],
+      },
+    },
+    {
+      name: 'pixel-7-saucedemo',
+      testDir: './SauceDemo/Automation',
+      testMatch: '**/*.spec.js',
+      use: {
+        ...devices['Pixel 7'],
+      },
+    },
+    {
+      name: 'iphone-14-saucedemo',
+      testDir: './SauceDemo/Automation',
+      testMatch: '**/*.spec.js',
+      use: {
+        ...devices['iPhone 14'],
+      },
+    },
+    {
+      name: 'api-demoblaze',
+      testDir: './API-Testing',
+      testMatch: '**/*.spec.js',
     },
   ],
 });

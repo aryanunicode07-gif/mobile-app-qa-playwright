@@ -2,14 +2,14 @@ name: Playwright QA Suite
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
-  playwright-tests:
-    timeout-minutes: 30
+  qa-tests:
+    timeout-minutes: 20
     runs-on: ubuntu-latest
 
     steps:
@@ -19,21 +19,30 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          node-version: 20
+          cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Playwright Chromium
+      - name: Install Playwright Chromium browser
         run: npx playwright install --with-deps chromium
 
-      - name: Run Playwright Mobile & Web Tests
-        run: npx playwright test
+      - name: Run Playwright Multi-Domain Suite
+        run: npx playwright test --reporter=list,html
 
       - name: Upload Playwright HTML Report
+        if: always()
         uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
         with:
-          name: playwright-report
+          name: playwright-html-report
           path: playwright-report/
+          retention-days: 14
+
+      - name: Upload Failure Screenshots & Traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
           retention-days: 14

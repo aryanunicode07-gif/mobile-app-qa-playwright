@@ -68,5 +68,13 @@ module.exports = defineConfig({
         ...devices['Pixel 7'],
       },
     },
+    {
+      name: 'a11y-mobile',
+      testDir: './Accessibility-Testing',
+      testMatch: '**/*.spec.js',
+      use: {
+        ...devices['Pixel 7'],
+      },
+    },
   ],
 });

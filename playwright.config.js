@@ -76,5 +76,21 @@ module.exports = defineConfig({
         ...devices['Pixel 7'],
       },
     },
+    {
+      name: 'screenshots-pixel-7',
+      testDir: './Visual-Evidence',
+      testMatch: '**/*.spec.js',
+      use: {
+        ...devices['Pixel 7'],
+      },
+    },
+    {
+      name: 'screenshots-iphone-14',
+      testDir: './Visual-Evidence',
+      testMatch: '**/*.spec.js',
+      use: {
+        ...devices['iPhone 14'],
+      },
+    },
   ],
 });
